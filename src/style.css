@@ -1,88 +1,496 @@
-:root {
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ------------------------------------------------------------------
+   Minimalist portfolio — dark mode, restrained monochrome.
+   Horizontal multi-page with smooth scroll-snap. No property animation.
+   Light theme. Self-hosted Space Grotesk (SIL OFL).
+   ------------------------------------------------------------------ */
 
-  --primary: #c16e70;
-  --secondary: #dc9e82;
-  --tertiary: #f2f3d9;
-  --text-primary: #222;
-  --text-muted: #5e5b5b;
-  --bg-primary: hsl(34, 40%, 85%);
+/* ---- Fonts (self-hosted, no CDN) --------------------------------- */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Type */
+  --font-sans:
+    "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --measure: 38rem;
+  --pad-y: clamp(3.5rem, 12vw, 7rem);
+  --pad-x: clamp(4rem, 9vw, 6rem); /* clears the side arrows */
+  --arrow-space: 1rem;
+}
+
+/* ---- Themes (restrained monochrome) ------------------------------ */
+
+/* Default: light */
+html[data-theme="light"] {
+  --bg: #ffffff; /* white */
+  --fg: #111111; /* near-black text */
+  --muted: #6b6b6b; /* secondary text */
+  --line: #e4e4e4; /* hairline rules */
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0a0a0a; /* near-black */
+  --fg: #f5f5f5; /* near-white text */
+  --muted: #a1a1a1; /* secondary text */
+  --line: #262626; /* hairline rules */
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: "Rubik", sans-serif;
-  height: 100vh;
-  width: 100vw;
-  background: linear-gradient(135deg, var(--bg-primary), hsl(230, 38%, 77%));
-  color: var(--text-primary);
+  overflow: hidden; /* scrolling happens inside .track */
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.container {
-  height: 100vh;
-  overflow-y: auto;
-  display: flex;
-  justify-content: center;
+::selection {
+  background: var(--fg);
+  color: var(--bg);
 }
 
-.page {
+/* ---- Horizontal carousel ----------------------------------------- */
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.track {
   display: flex;
-  flex: 1;
+  width: 100%;
   height: 100%;
-  justify-content: center;
-  max-width: 680px;
-  flex-direction: column;
-  padding-inline: 2rem;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory; /* snap to each page */
+  scroll-behavior: smooth; /* smooth snap */
+  scrollbar-width: none; /* hide scrollbar (minimalist) */
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
-.title {
-  font-size: 3rem;
+.track::-webkit-scrollbar {
+  display: none;
 }
 
-.name {
-  color: var(--primary);
+.track:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
 }
 
-.typing {
-  font-size: 1.8rem;
-  font-weight: 500;
-  color: var(--secondary);
-}
+/* ---- Panels (pages) ---------------------------------------------- */
 
-.typing::after {
-  content: "|";
-  animation: blink 0.6s infinite;
-}
-
-.links {
+.panel {
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow-y: auto; /* safety for long content */
   display: flex;
-  font-size: 1.8rem;
-  justify-content: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--pad-y) var(--pad-x);
 }
 
-.links a {
-  border-radius: 50%;
-  padding-right: 1rem;
-  color: var(--primary);
+.panel-inner {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
-.links a :hover {
-  color: var(--secondary);
-  transition: background 0.2s, color 0.2s ease-in;
+/* ---- Arrow navigation -------------------------------------------- */
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+.arrow-prev {
+  left: var(--arrow-space);
+}
+
+.arrow-next {
+  right: var(--arrow-space);
+}
+
+/* Hidden when there's nothing to scroll to on that side */
+.arrow[hidden] {
+  display: none;
+}
+
+/* ---- Theme toggle (top) ------------------------------------------ */
+
+.theme-toggle {
+  position: absolute;
+  top: var(--arrow-space);
+  right: var(--arrow-space);
+  z-index: 11;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* Show moon in light mode, sun in dark mode */
+html[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+.arrow:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* ---- Typography --------------------------------------------------- */
+
+.role {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .bio {
-  font-size: 1.27rem;
-  line-height: 2rem;
-  color: var(--text-muted);
-  max-width: 540px;
+  margin: 0 0 1.75rem;
+  max-width: 32rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+/* ---- Tetris (page 3) --------------------------------------------- */
+
+.tetris {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 22rem;
+}
+
+.tetris-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  gap: 1rem;
+}
+
+.tetris h2 {
+  margin: 0;
+}
+
+.tetris-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tetris-stats strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+#tetrisCanvas {
+  display: block;
+  width: 200px;
+  height: 400px;
+  max-width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  image-rendering: pixelated;
+}
+
+#tetrisCanvas:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.tetris-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tetris-controls button,
+.tetris-restart {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+}
+
+.tetris-restart {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tetris-controls button:hover,
+.tetris-restart:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.tetris-controls button:focus-visible,
+.tetris-restart:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.tetris-help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---- Footnote ----------------------------------------------------- */
+
+.note {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.note a {
+  color: var(--fg);
+}
+
+.heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  margin: 0 0.1em;
+  color: var(--fg);
+}
+
+/* ---- Links -------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Nav */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.links a {
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Selected work ------------------------------------------------ */
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.projects a {
+  display: block;
+  padding: 1.5rem 1rem;
+  margin-inline: -1rem; /* let hover block extend past text */
+  border-bottom: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* Clean inverted hover — no motion */
+.projects a:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.project-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.project-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.projects a:hover .project-tag {
+  color: inherit;
+}
+
+.project-desc {
+  display: block;
+  margin-top: 0.4rem;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.projects a:hover .project-desc {
+  color: inherit;
 }

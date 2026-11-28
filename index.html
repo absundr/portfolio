@@ -1,40 +1,292 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Abhijith Sunder — software engineer crafting autonomous agents and secure digital infrastructure."
     />
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="preload"
+      href="/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <title>Abhijith Sunder</title>
+    <!-- Apply saved/default theme before paint (no flash). Default: light. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          document.documentElement.setAttribute(
+            "data-theme",
+            t === "dark" ? "dark" : "light",
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
   </head>
   <body>
-    <div class="container">
-      <section class="page">
-        <h1 class="title">Hey there, I'm <span class="name">Abhijith</span></h1>
-        <span id="typing" class="typing"></span>
-        <p class="bio">
-          Crafting digital experiences that are both functional and delightful.
-        </p>
-        <div class="links">
-          <a href="https://github.com/absundr" target="_blank">
-            <i class="fab fa-github"></i>
-          </a>
+    <div class="carousel">
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          ></path>
+        </svg>
+      </button>
 
-          <a href="https://linkedin.com/in/abhijithsunder" target="_blank">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="mailto:contact@abhijithsunder.com">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
-      </section>
+      <button
+        class="arrow arrow-prev"
+        id="prev"
+        type="button"
+        aria-label="Previous page"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <div
+        class="track"
+        id="track"
+        tabindex="0"
+        role="region"
+        aria-label="Pages"
+        aria-roledescription="carousel"
+      >
+        <!-- Page 1 — Intro -->
+        <section
+          class="panel panel-hero"
+          id="page-1"
+          aria-labelledby="title"
+        >
+          <div class="panel-inner">
+            <p class="role">Software Engineer</p>
+            <h1 id="title">Abhijith Sunder</h1>
+            <p class="bio">
+              Crafting autonomous agents and secure digital infrastructure.
+            </p>
+            <nav class="links" aria-label="Contact and profiles">
+              <a
+                href="https://github.com/absundr"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
+              <a
+                href="https://linkedin.com/in/abhijithsunder"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+              <a href="mailto:contact@abhijithsunder.com">Email</a>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Page 2 — Tetris -->
+        <section
+          class="panel panel-game"
+          id="page-tetris"
+          aria-labelledby="game-title"
+        >
+          <div class="panel-inner tetris">
+            <div class="tetris-head">
+              <h2 id="game-title">Tetris</h2>
+              <div class="tetris-stats" aria-label="Score">
+                <span>Score <strong id="tetrisScore">0</strong></span>
+                <span>Lines <strong id="tetrisLines">0</strong></span>
+              </div>
+            </div>
+
+            <canvas
+              id="tetrisCanvas"
+              width="200"
+              height="400"
+              tabindex="0"
+              role="img"
+              aria-label="Tetris game board. Use WASD to move and rotate, Space to hard drop, R to restart. Arrow keys navigate pages."
+            ></canvas>
+
+            <div class="tetris-controls" role="group" aria-label="Game controls">
+              <button type="button" data-tetris="left" aria-label="Move left">←</button>
+              <button type="button" data-tetris="rotate" aria-label="Rotate">↻</button>
+              <button type="button" data-tetris="right" aria-label="Move right">→</button>
+              <button type="button" data-tetris="down" aria-label="Soft drop">↓</button>
+              <button type="button" data-tetris="drop" aria-label="Hard drop">⇊</button>
+            </div>
+
+            <p class="tetris-help">
+              A D move · W rotate · S drop · Space hard drop · R restart
+            </p>
+            <button type="button" class="tetris-restart" id="tetrisRestart">
+              Restart
+            </button>
+          </div>
+        </section>
+
+        <!-- Page 3 — Selected Work -->
+        <section class="panel" id="page-3" aria-labelledby="work-title">
+          <div class="panel-inner">
+            <h2 id="work-title">Selected Work</h2>
+            <ul class="projects">
+              <li>
+                <a
+                  href="https://moltpress.pod42.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="project-head">
+                    <span class="project-name">Moltpress</span>
+                    <span class="project-tag">AI / Agents</span>
+                  </span>
+                  <span class="project-desc"
+                    >Autonomous agent platform that generates and publishes
+                    articles independently.</span
+                  >
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://timecapsule.pod42.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="project-head">
+                    <span class="project-name">Timecapsule</span>
+                    <span class="project-tag">SvelteKit</span>
+                  </span>
+                  <span class="project-desc"
+                    >A digital vault to send encrypted messages to your future
+                    self.</span
+                  >
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://securefileshare.pod42.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="project-head">
+                    <span class="project-name">SecureFileShare</span>
+                    <span class="project-tag">Security</span>
+                  </span>
+                  <span class="project-desc"
+                    >End-to-end encrypted temporary file sharing for sensitive
+                    data.</span
+                  >
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Page 4 — Footnote -->
+        <section class="panel panel-note" id="page-4" aria-labelledby="note-title">
+          <div class="panel-inner">
+            <p class="role">Footnote</p>
+            <h2 id="note-title">Colophon</h2>
+            <p class="note">
+              This website is built with
+              <svg
+                class="heart"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                ></path>
+              </svg>
+              using pure HTML, CSS, and JavaScript.
+            </p>
+            <p class="note">
+              Check it out
+              <a
+                href="https://github.com/absundr/portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                >here</a
+              >.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <button
+        class="arrow arrow-next"
+        id="next"
+        type="button"
+        aria-label="Next page"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
