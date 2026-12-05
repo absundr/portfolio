@@ -277,7 +277,7 @@ h2 {
   color: var(--muted);
 }
 
-/* ---- Tetris (page 3) --------------------------------------------- */
+/* ---- Tetris (page 2) --------------------------------------------- */
 
 .tetris {
   display: flex;
@@ -430,67 +430,4 @@ a:focus-visible {
 
 .links a:hover {
   text-decoration: underline;
-}
-
-/* ---- Selected work ------------------------------------------------ */
-
-.projects {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.projects a {
-  display: block;
-  padding: 1.5rem 1rem;
-  margin-inline: -1rem; /* let hover block extend past text */
-  border-bottom: 1px solid var(--line);
-  border-radius: 4px;
-  text-decoration: none;
-}
-
-/* Clean inverted hover — no motion */
-.projects a:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
-}
-
-.project-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.project-name {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.project-tag {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.projects a:hover .project-tag {
-  color: inherit;
-}
-
-.project-desc {
-  display: block;
-  margin-top: 0.4rem;
-  max-width: 34rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.projects a:hover .project-desc {
-  color: inherit;
 }
